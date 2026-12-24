@@ -1,0 +1,12 @@
+{
+  "host": "127.0.0.1",
+  "port": 8000,
+  "whisper_model": "small",
+  "whisper_language": null,
+  "llm_base_url": "http://127.0.0.1:8080/v1",
+  "llm_model": "qwen4-35b-a3b-ora-2",
+  "tts_backend": "moss",
+  "tts_voice": "Junhao",
+  "tts_rate": 100,
+  "history_turns": 8
+}

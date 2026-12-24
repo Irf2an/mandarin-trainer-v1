@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Learner · Mandarin Conversation Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="logo">🗣️</span>
+        <div>
+          <h1>Language Learner</h1>
+          <p class="tagline">Mandarin conversation practice · runs fully offline</p>
+        </div>
+      </div>
+      <button id="clear-btn" class="ghost-btn" title="Start a new conversation">Clear chat</button>
+    </div>
+  </header>
+
+  <div id="statusbar" class="statusbar wrap" title="Click to refresh status">
+    <div class="status-item" id="st-llm">
+      <span class="dot"></span><span class="label">LLM</span><span class="detail"></span>
+    </div>
+    <div class="status-item" id="st-whisper">
+      <span class="dot"></span><span class="label">ASR</span><span class="detail"></span>
+    </div>
+    <div class="status-item" id="st-ffmpeg">
+      <span class="dot"></span><span class="label">ffmpeg</span><span class="detail"></span>
+    </div>
+    <div class="status-item" id="st-voice">
+      <span class="dot"></span><span class="label">Voice</span><span class="detail"></span>
+    </div>
+    <span class="refresh-hint">click to refresh</span>
+  </div>
+
+  <main class="wrap">
+    <section class="controls">
+      <div class="field">
+        <label for="scenario">Scenario</label>
+        <select id="scenario">
+          <option value="free_talk">💬 Free talk</option>
+          <option value="restaurant">🍜 Restaurant</option>
+          <option value="taxi">🚕 Taxi / transport</option>
+          <option value="hotel">🏨 Hotel check-in</option>
+          <option value="shopping">🛍️ Shopping / market</option>
+          <option value="airport">✈️ Airport</option>
+          <option value="emergency">🆘 Emergency / help</option>
+          <option value="directions">🗺️ Directions</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Coaching</label>
+        <div class="seg" id="mode-seg">
+          <button data-mode="gentle" class="active">Gentle</button>
+          <button data-mode="strict">Strict</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rate">Speech speed <span id="rate-val" class="rate-val">100%</span></label>
+        <input type="range" id="rate" min="60" max="130" step="5" value="100" />
+      </div>
+
+      <div class="field">
+        <label for="backend">Voice engine</label>
+        <select id="backend">
+          <option value="moss">MOSS (offline, local)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <section class="composer">
+      <button id="record-btn" class="record-btn" title="Talk: press to record, press again to stop">
+        <span class="mic-icon">🎙️</span>
+        <span class="rec-label">Talk</span>
+      </button>
+      <div class="text-row">
+        <input id="text-input" type="text" autocomplete="off"
+               placeholder="Type what you want to say (pinyin or English is fine)…" />
+        <button id="send-btn" class="send-btn">Send</button>
+      </div>
+      <div id="hint" class="hint">
+        Press the mic and speak Mandarin (or English). Everything is processed on your machine — no internet needed.
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+faster-whisper>=1.0
+requests>=2.31
+# MOSS-TTS-Nano (offline ONNX TTS). Vendored in MOSS-TTS-Nano/; deps below.
+onnxruntime>=1.17
+numpy>=1.26
+soundfile>=0.12
+# NOTE: WeTextProcessing/pynini are intentionally NOT required.
+# The server passes enable_wetext=False / enable_normalize_tts_text=False.
